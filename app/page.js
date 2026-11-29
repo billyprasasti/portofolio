@@ -1,3 +1,4 @@
+import Nav from "./Nav";
 import Work from "./Work";
 import Experience from "./Experience";
 import { profile, skills, certs } from "./data";
@@ -5,15 +6,7 @@ import { profile, skills, certs } from "./data";
 export default function Home() {
   return (
     <>
-      <header className="nav">
-        <a href="#top" className="logo">Billy Prasasti</a>
-        <nav>
-          <a href="#work">Portfolio</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact" className="nav-cta">Contact</a>
-        </nav>
-      </header>
+      <Nav />
 
       <main id="top">
         <section className="hero">
@@ -22,7 +15,7 @@ export default function Home() {
               I keep infrastructure steady, and build the software that runs on it.
             </h1>
             <p className="lead">
-              11+ years across support, Infrastructure and web development. Base in Jakarta - Indonesia.
+              11+ years across support, infrastructure and web development. Based in Jakarta, Indonesia.
             </p>
             <div className="cta">
               <a className="btn" href="#work">View portfolio</a>
@@ -58,7 +51,7 @@ export default function Home() {
         <section id="skills" className="section">
           <div className="section-head">
             <p className="eyebrow">03 — Skills</p>
-            <h2>End-to-End IT Infrastructure & Software Engineering</h2>
+            <h2>End-to-End IT Infrastructure &amp; Software Engineering</h2>
           </div>
           <div className="skills">
             {skills.map(([t, d]) => (
