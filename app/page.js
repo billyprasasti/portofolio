@@ -22,9 +22,7 @@ export default function Home() {
               I keep infrastructure steady, and build the software that runs on it.
             </h1>
             <p className="lead">
-              Eleven years across IT support, networks, security and full stack web development.
-              Senior IT Infrastructure at Cartrack Indonesia, and the engineer behind Peopleku, a
-              multi-tenant HRIS SaaS. Based in Jakarta.
+              11+ years across support, Infrastructure and web development. Base in Jakarta - Indonesia.
             </p>
             <div className="cta">
               <a className="btn" href="#work">View portfolio</a>
@@ -60,7 +58,7 @@ export default function Home() {
         <section id="skills" className="section">
           <div className="section-head">
             <p className="eyebrow">03 — Skills</p>
-            <h2>From the server rack to the browser</h2>
+            <h2>End-to-End IT Infrastructure & Software Engineering</h2>
           </div>
           <div className="skills">
             {skills.map(([t, d]) => (
