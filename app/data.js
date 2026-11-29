@@ -36,7 +36,7 @@ export const projects = [
     role: "Sole engineer: architecture, backend, security, infrastructure and operations.",
     highlights: [
       ["Multi-tenant", "Row-Level Security isolation per tenant"],
-      ["Lynis", "hardened server, 0 warnings"],
+      ["Lynis audited", "hardened server, 0 warnings"],
       ["Zero-downtime", "production migration with rollback plan"],
     ],
     groups: [
@@ -57,7 +57,7 @@ export const projects = [
       ]],
       ["Infrastructure & server hardening", [
         "Ubuntu 24.04 servers: systemd, ufw, cron, users and permissions.",
-        "Key-only SSH on a non-default port, root login disabled, Fail2Ban and automatic patching. Lynis score 76 with 0 warnings.",
+        "Key-only SSH on a non-default port, root login disabled, Fail2Ban and automatic patching. Lynis audit with 0 warnings.",
         "Integrity monitoring and intrusion detection with AIDE, rkhunter and auditd.",
         "Nginx reverse proxy for multiple hostnames, with rate limiting, CORS and security headers.",
         "Cloudflare Tunnel so no web port is open to the internet, plus Cloudflare DNS and WAF.",
@@ -515,10 +515,10 @@ export const jobs = [
       "Set standards and best practice for network (MikroTik), laptops, desktops and servers.",
       "Designed the IT network to fit internal needs.",
       "Kept LAN, WAN and WLAN running smoothly.",
-      "Migrated from in-house VirtualBox servers to Google Workspace.",
+      "Migrated company files from Dropbox to Google Workspace.",
       "Installed, configured and maintained hardware, software, network and printers.",
     ],
-    stack: ["MikroTik", "Google Workspace", "VirtualBox", "LAN / WAN / WLAN"],
+    stack: ["MikroTik", "Google Workspace", "Dropbox", "LAN / WAN / WLAN"],
   },
   {
     role: "IT Staff",
