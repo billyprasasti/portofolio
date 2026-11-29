@@ -1,9 +1,15 @@
-# Billy Prasasti Portfolio (Next.js)
-```
-npm install
-npm run dev     # http://localhost:3000
-```
-Deploy: push to GitHub and import into Vercel (zero config).
-Edit content in `app/page.js` and `app/Experience.js`. CV file: `public/Billy_Prasasti_CV.pdf`.
+# Billy Prasasti, portfolio
 
-Photo: save your photo as `public/photo.png` (transparent-background PNG looks best) and set `PHOTO = "/photo.png"` in `app/page.js`.
+Next.js 15 + three.js (satu dependency baru, tanpa library animasi lain).
+
+    npm install
+    npm run dev      # http://localhost:3000
+    npm run build && npm start
+
+Struktur `app/`:
+- `Scene3D.js`    scene WebGL: jaringan node, paket data amber, core ikosahedron + ring orbit
+- `SceneLoader.js` memuat three.js setelah first paint
+- `Motion.js`     Rise, Reveal, Tilt (3D hover), Magnetic, HeroStage (parallax)
+- `Nav.js`        nav melayang + progress bar scroll
+- `Experience.js` filter + timeline yang terisi saat scroll
+- `page.js`       konten (edit data di bagian atas file)

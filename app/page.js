@@ -1,32 +1,6 @@
+import Work from "./Work";
 import Experience from "./Experience";
-
-// Put your photo (transparent-background PNG works best) in /public and change this path:
-const PHOTO = "/photo.png";
-
-const systems = [
-  ["DevOps", "Git, Docker, CI / CD"],
-  ["Firewalls & Network", "Fortinet, Sophos, Cisco Meraki, MikroTik"],
-  ["Servers & Virtualization", "Proxmox, VMware, Windows Server, Linux"],
-  ["Web apps", "Laravel, CodeIgniter, React, Next.js"],
-];
-
-const skills = [
-  ["IT support", "End-user and remote support, hardware, software and network troubleshooting, incident resolution"],
-  ["Infrastructure", "Windows, Linux, Windows Server, Proxmox, VMware, server maintenance, system backup"],
-  ["Network & security", "Fortinet, Sophos, Cisco Meraki, MikroTik, VPN, firewall administration, wireless"],
-  ["Development", "PHP (Laravel, CodeIgniter), JavaScript (React, Next.js), HTML, CSS, REST APIs"],
-  ["Data & platforms", "MySQL, PostgreSQL, Google Workspace, Microsoft 365, Intune, Odoo, SAP"],
-  ["DevOps & operations", "Docker, CI/CD, GitLab, Git, Zabbix, Grafana, Prometheus, asset and vendor management"],
-];
-
-const earlier = [
-  ["Full Stack Developer", "PT Mitra Pembangunan International", "2018 to 2019"],
-  ["IT Supervisor", "PT Adelphi Transasia Indonesia", "2017 to 2018"],
-  ["IT Specialist", "Cekindo Business Group", "2016 to 2017"],
-  ["IT Staff", "PT Inkha Belyan International", "2015 to 2016"],
-];
-
-const certs = ["MTCNA, MikroTik Certified Network Associate (ID Network)", "Cisco Meraki Training (Udemy)", "Data Science Bootcamp (Dibimbing)", "Web Programming (Codepolitan)", "Business English Conversation (LIA)"];
+import { profile, skills, certs } from "./data";
 
 export default function Home() {
   return (
@@ -34,105 +8,102 @@ export default function Home() {
       <header className="nav">
         <a href="#top" className="logo">Billy Prasasti</a>
         <nav>
+          <a href="#work">Portfolio</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
-          <a href="#contact" className="pill">Contact</a>
+          <a href="#contact" className="nav-cta">Contact</a>
         </nav>
       </header>
 
       <main id="top">
         <section className="hero">
-          <img className="hero-photo" src={PHOTO} alt="Billy Prasasti" />
           <div className="hero-text">
-            <span className="bar" />
-            <h1>IT Specialist &amp; Full Stack Developer</h1>
+            <h1>
+              I keep infrastructure steady, and build the software that runs on it.
+            </h1>
             <p className="lead">
-              11+ years across support, networks and web development.
+              11+ years across support, Infrastructure and web development.
             </p>
-            <a className="down" href="#running" aria-label="Scroll down">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
-            </a>
+            <div className="cta">
+              <a className="btn" href="#work">View portfolio</a>
+              <a className="text-link" href={`mailto:${profile.email}`}>{profile.email}</a>
+            </div>
+            <dl className="facts">
+              <div><dt>11+</dt><dd>years in IT</dd></div>
+              <div><dt>8</dt><dd>companies</dd></div>
+              <div><dt>2</dt><dd>disciplines: infra &amp; dev</dd></div>
+            </dl>
           </div>
-          <div className="hero-side">
-            <div>
-              <h4>About me</h4>
-              <p>Senior IT Infrastructure at Cartrack Indonesia. Based in Jakarta, open to new roles.</p>
-              <a className="more" href="/Billy_Prasasti_CV.pdf" download>Download CV</a>
-            </div>
-            <div>
-              <h4>My work</h4>
-              <p>Support, Firewalls, Servers, DevOps, Web apps.</p>
-              <a className="more" href="#experience">See experience</a>
-            </div>
-            <div>
-              <h4>Follow me</h4>
-              <div className="social">
-                <a href="https://linkedin.com/in/billy-prasasti" aria-label="LinkedIn">in</a>
-                <a href="https://wa.me/6285882391230" aria-label="WhatsApp">wa</a>
-                <a href="mailto:Billyprasasti@gmail.com" aria-label="Email">@</a>
-              </div>
-            </div>
-          </div>
+          <figure className="portrait">
+            <img src={profile.photo} alt="Portrait of Billy Prasasti" width="858" height="1400" />
+          </figure>
         </section>
 
-        <section id="running" className="strip">
-          <div className="board-head"><span>What I keep running</span><span className="live"><i /> All systems operational</span></div>
-          <div className="strip-grid">
-            {systems.map(([n, d]) => (
-              <div className="row" key={n}>
-                <i className="pip" />
-                <div><strong>{n}</strong><small>{d}</small></div>
-              </div>
-            ))}
+        <section id="work" className="section">
+          <div className="section-head">
+            <p className="eyebrow">01 — Portfolio</p>
+            <h2>Projects across infrastructure and software</h2>
           </div>
+          <Work />
         </section>
 
         <section id="experience" className="section">
-          <h2>Experience</h2>
-          <p className="sub">Filter by the side of the work you care about.</p>
+          <div className="section-head">
+            <p className="eyebrow">02 — Experience</p>
+            <h2>Where I have worked</h2>
+          </div>
           <Experience />
-          <h3>Earlier roles</h3>
-          <ul className="earlier">
-            {earlier.map(([r, c, y]) => (
-              <li key={c}><strong>{r}</strong><span>{c}</span><em>{y}</em></li>
-            ))}
-          </ul>
         </section>
 
         <section id="skills" className="section">
-          <h2>Skills</h2>
-          <p className="sub">One person who can cover the whole stack, from the wall socket to the browser.</p>
+          <div className="section-head">
+            <p className="eyebrow">03 — Skills</p>
+            <h2>End-to-End IT Infrastructure & Software Engineering</h2>
+          </div>
           <div className="skills">
             {skills.map(([t, d]) => (
-              <div key={t}><h3>{t}</h3><p>{d}</p></div>
+              <div key={t}>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </div>
             ))}
           </div>
-        </section>
 
-        <section className="section two">
-          <div>
-            <h2>Education</h2>
-            <p><strong>Bachelor of Information Technology (S.Kom)</strong><br />Pamulang University, 2011 to 2017<br />GPA 3.10</p>
-            <h3>Languages</h3>
-            <p>Indonesian (native)<br />English (professional working proficiency)</p>
-          </div>
-          <div>
-            <h2>Certifications</h2>
-            <ul className="plain">{certs.map((c) => <li key={c}>{c}</li>)}</ul>
+          <div className="creds">
+            <div>
+              <p className="eyebrow">Education</p>
+              <p className="cred-title">Bachelor of Information Technology (S.Kom)</p>
+              <p className="muted">Pamulang University · 2011 — 2017</p>
+              <p className="eyebrow sp">Languages</p>
+              <p className="muted">Indonesian (native) · English (professional working)</p>
+            </div>
+            <div>
+              <p className="eyebrow">Certifications &amp; training</p>
+              <ul className="cert-list">
+                {certs.map(([c, by]) => (
+                  <li key={c}><span>{c}</span><span className="muted">{by}</span></li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
         <section id="contact" className="contact">
+          <p className="eyebrow">04 — Contact</p>
           <h2>Need someone who can run IT and build software?</h2>
-          <p>I reply fast. Let&apos;s talk about what your team needs.</p>
-          <div className="cta center">
-            <a className="btn light" href="mailto:Billyprasasti@gmail.com">Billyprasasti@gmail.com</a>
-            <a className="btn ghost" href="https://wa.me/6285882391230">WhatsApp +62 858 8239 1230</a>
-            <a className="btn ghost" href="https://linkedin.com/in/billy-prasasti">LinkedIn</a>
-          </div>
+          <p className="muted">I usually reply within a day. Tell me what your team needs.</p>
+          <ul className="contact-list">
+            <li><span>Email</span><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+            <li><span>WhatsApp</span><a href={profile.whatsapp}>{profile.whatsappLabel}</a></li>
+            <li><span>LinkedIn</span><a href={profile.linkedin}>in/billy-prasasti</a></li>
+          </ul>
         </section>
       </main>
-      <footer className="foot">© {new Date().getFullYear()} Billy Prasasti</footer>
+
+      <footer className="foot">
+        <span>© {new Date().getFullYear()} Billy Prasasti</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
     </>
   );
 }
